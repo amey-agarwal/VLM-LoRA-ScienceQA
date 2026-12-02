@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+cache/
+data/
+runs/
+logs/
+results/
+submission/
+submission.zip
+*.safetensors
+model_config.json

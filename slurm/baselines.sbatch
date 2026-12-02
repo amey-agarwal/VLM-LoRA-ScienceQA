@@ -1,0 +1,11 @@
+#!/bin/bash
+#SBATCH -J hw4_base
+#SBATCH --gres=gpu:A100:1
+#SBATCH -c 8
+#SBATCH --mem=32G
+#SBATCH -t 1:00:00
+#SBATCH -o logs/%x_%j.out
+# Run 0 (text-only, no training) and Run S (Stage 1 model as is).
+source slurm/env.sh
+python train.py textonly --run-id 0 --llm HuggingFaceTB/SmolLM2-360M-Instruct --r-llm 0 --no-train
+python train.py eval --run-id S --ckpt runs/stage1_AX
