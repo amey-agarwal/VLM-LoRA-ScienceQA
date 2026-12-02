@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH -J hw4_runs
-#SBATCH --gres=gpu:A100:1
+#SBATCH -p ice-gpu
+#SBATCH --gres=gpu:1
+#SBATCH -C "gpu-a100|gpu-a40|gpu-h100|gpu-h200|gpu-l40s"
 #SBATCH -c 8
 #SBATCH --mem=48G
 #SBATCH -t 2:00:00

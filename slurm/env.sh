@@ -1,5 +1,6 @@
 # Source from every job: scratch-based caches, offline mode, venv.
 export SCRATCH_DIR=${SCRATCH_DIR:-$HOME/scratch}
+export PIP_CACHE_DIR=$SCRATCH_DIR/pip_cache
 export HF_HOME=$SCRATCH_DIR/hf
 export CACHE_DIR=$SCRATCH_DIR/hw4_cache
 export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
