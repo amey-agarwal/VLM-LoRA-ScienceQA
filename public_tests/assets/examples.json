@@ -1,0 +1,68 @@
+[
+  {
+    "image": "val_27.png",
+    "validation_index": 27,
+    "question": "What is the name of the colony shown?",
+    "choices": [
+      "New Hampshire",
+      "Iowa",
+      "Massachusetts",
+      "Vermont"
+    ],
+    "hint": "",
+    "answer": 0,
+    "subject": "social science"
+  },
+  {
+    "image": "val_92.png",
+    "validation_index": 92,
+    "question": "Will these magnets attract or repel each other?",
+    "choices": [
+      "repel",
+      "attract"
+    ],
+    "hint": "Two magnets are placed as shown.\n\nHint: Magnets that attract pull together. Magnets that repel push apart.",
+    "answer": 0,
+    "subject": "natural science"
+  },
+  {
+    "image": "val_1.png",
+    "validation_index": 1,
+    "question": "Which of the following could Wendy's test show?",
+    "choices": [
+      "whether producing more insulin would help the bacteria grow faster",
+      "whether different types of bacteria would need different nutrients to produce insulin",
+      "whether she added enough nutrients to help the bacteria produce 20% more insulin"
+    ],
+    "hint": "People can use the engineering-design process to develop solutions to problems. One step in the process is testing if a potential solution meets the requirements of the design.\nThe passage below describes how the engineering-design process was used to test a solution to a problem. Read the passage. Then answer the question below.\n\nPeople with diabetes sometimes take a medicine made from insulin. Insulin can be made by a special type of bacteria. Wendy was a bioengineer who wanted to increase the amount of insulin that the bacteria produced by 20%. She read that giving the bacteria more nutrients could affect the amount of insulin they produced. So, Wendy gave extra nutrients to some of the bacteria. Then, she measured how much insulin those bacteria produced compared to bacteria that did not get extra nutrients.\nFigure: studying bacteria in a laboratory.",
+    "answer": 2,
+    "subject": "natural science"
+  },
+  {
+    "image": "val_14.png",
+    "validation_index": 14,
+    "question": "What is the expected ratio of offspring with black eyes to offspring with red eyes? Choose the most likely ratio.",
+    "choices": [
+      "1:3",
+      "2:2",
+      "4:0",
+      "3:1",
+      "0:4"
+    ],
+    "hint": "In a group of koi fish, some individuals have red eyes and others have black eyes. In this group, the gene for the eye color trait has two alleles. The allele for red eyes (E) is dominant over the allele for black eyes (e).\nThis Punnett square shows a cross between two koi fish.",
+    "answer": 2,
+    "subject": "natural science"
+  },
+  {
+    "image": "val_16.png",
+    "validation_index": 16,
+    "question": "Which term matches the picture?",
+    "choices": [
+      "appendicular skeleton",
+      "axial skeleton"
+    ],
+    "hint": "Read the text.\nYou may think of the human skeleton as one big collection of bones (206 to be exact), but it actually consists of two parts: the axial skeleton and the appendicular skeleton. The axial skeleton is made up of the bones and cartilage of the head and torso, including the skull, vertebral column, and rib cage. It protects most of our vital organs, like the brain and heart, and supports the weight of our bodies. In contrast, the bones in our appendicular skeleton allow us to move. They include the bone and cartilage in our limbs, like the bones in our arms and feet.",
+    "answer": 1,
+    "subject": "language science"
+  }
+]

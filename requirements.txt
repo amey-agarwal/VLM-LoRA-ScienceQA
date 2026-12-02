@@ -1,0 +1,16 @@
+# CSE 6740 HW4: the package versions the autograder uses (CPU build of torch).
+# Locally: pip install -r requirements.txt
+# On Colab, keep the preinstalled torch / torchvision and install only the rest:
+#   pip install timm==1.0.31 transformers==5.22.1 datasets==5.1.0 huggingface_hub==2.4.0 safetensors==0.8.0 pytest==9.2.0
+# (pip may then report that Colab's preinstalled cudf wants an older pyarrow: harmless, this homework doesn't use cudf.)
+torch==2.11.0
+torchvision==0.26.0
+timm==1.0.31
+transformers==5.22.1
+datasets==5.1.0
+huggingface_hub==2.4.0
+safetensors==0.8.0
+numpy==2.5.4
+pillow==13.0.0
+pyarrow==26.0.1
+pytest==9.2.0

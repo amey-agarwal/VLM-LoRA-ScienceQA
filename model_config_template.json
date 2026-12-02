@@ -1,0 +1,25 @@
+{
+  "vision_backbone_name": "convnext_small.fb_in22k",
+  "llm_backbone_name": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "image_size": 224,
+  "projector": {
+    "layernorm": true,
+    "hidden_dim": 960
+  },
+  "lora_config": {
+    "vision": {
+      "enabled": true,
+      "r": 8,
+      "alpha": 16.0,
+      "dropout": 0.05,
+      "target_modules": ["mlp.fc1", "mlp.fc2", "conv_dw"]
+    },
+    "llm": {
+      "enabled": true,
+      "r": 8,
+      "alpha": 16.0,
+      "dropout": 0.05,
+      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    }
+  }
+}
