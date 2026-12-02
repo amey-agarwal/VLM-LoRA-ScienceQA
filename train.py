@@ -30,7 +30,8 @@ from lora import get_lora_state_dict, load_lora_state_dict
 from vlm import CustomVLM, VLMDataCollator, _prompt_ids_from_text, encode_target, predict
 
 SQA_ID = "derek-thomas/ScienceQA"
-SQA_SPLITS = {"train": "train", "val": "validation"}
+SQA_FILES = {"train": "data/train-00000-of-00001-1028f23e353fbe3e.parquet",
+             "val": "data/validation-00000-of-00001-6c7328ff6c84284c.parquet"}
 SQA_EXPECTED = {"train": 6218, "val": 2097}
 SQA_COLUMNS = ["image", "question", "choices", "hint", "answer"]
 CNN_TARGETS = ["mlp.fc1", "mlp.fc2", "conv_dw"]
@@ -90,21 +91,27 @@ def is_map_question(q: str) -> bool:
 # Data
 # ----------------------------------------------------------------------------------------------------------------
 
-def load_sqa(split: str, decode_images: bool = True):
-    """ScienceQA `train` / `validation`, image questions only, allowed columns only."""
-    from datasets import Image as HFImage
-    from datasets import load_dataset
+def sqa_parquet(split: str) -> str:
+    """Local path of this split's parquet (downloads it once; works offline afterwards)."""
+    from huggingface_hub import hf_hub_download
 
-    assert split in SQA_SPLITS, split
-    hf_split = SQA_SPLITS[split]  # data_files pins the download to this split's parquet only
-    ds = load_dataset(SQA_ID, data_files={hf_split: f"data/{hf_split}-*.parquet"}, split=hf_split)
-    ds = ds.select_columns(SQA_COLUMNS)
-    ds = ds.cast_column("image", HFImage(decode=False))
-    keep = [i for i, im in enumerate(ds["image"]) if im is not None]
-    ds = ds.select(keep)
+    assert split in SQA_FILES, split
+    return hf_hub_download(SQA_ID, SQA_FILES[split], repo_type="dataset")
+
+
+def load_sqa(split: str, decode_images: bool = True):
+    """ScienceQA `train` / `validation`, image questions only, allowed columns only. Reads the parquet directly with
+    pyarrow (only SQA_COLUMNS), so no `datasets` cache is involved: identical online / offline and across jobs."""
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+    from datasets import Dataset
+    from datasets import Image as HFImage
+
+    table = pq.read_table(sqa_parquet(split), columns=SQA_COLUMNS)
+    table = table.filter(pc.is_valid(table["image"]))
+    ds = Dataset(table.replace_schema_metadata(None))
     assert len(ds) == SQA_EXPECTED[split], f"{split}: {len(ds)} image questions, expected {SQA_EXPECTED[split]}"
-    if decode_images:
-        ds = ds.cast_column("image", HFImage(decode=True))
+    ds = ds.cast_column("image", HFImage(decode=decode_images))
     return ds
 
 

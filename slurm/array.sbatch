@@ -9,6 +9,7 @@
 #SBATCH --array=0-7
 #SBATCH -o logs/%x_%A_%a.out
 # Index -> run: 0=T, 1..7 = Runs 1..7 (CLAUDE.md section 6). Same Stage 2 settings for all.
+set -eo pipefail
 source slurm/env.sh
 V=convnext_small.fb_in22k; L=HuggingFaceTB/SmolLM2-360M-Instruct; S1=runs/stage1_AX
 RANKS=(x "0 0" "0 2" "0 8" "8 0" "4 8" "8 8" "16 2")
