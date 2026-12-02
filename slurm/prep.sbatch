@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH -J hw4_prep
-#SBATCH -p ice-gpu
+#SBATCH -p ice-gpu,ice-bw-gpu
 #SBATCH --gres=gpu:1
-#SBATCH -C "gpu-a100|gpu-a40|gpu-h100|gpu-h200|gpu-l40s"
+#SBATCH -C "gpu-a100|gpu-a40|gpu-h100|gpu-h200|gpu-l40s|gpu-rtxpro-blackwell"
 #SBATCH -c 8
 #SBATCH --mem=48G
 #SBATCH -t 1:00:00
