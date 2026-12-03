@@ -66,4 +66,15 @@ python train.py export --ckpt runs/run_<BEST> --out submission --zip submission.
 Each run writes `results/<run_id>.json` (accuracy, map-question accuracy, trainable params, wall time, settings),
 `results/<run_id>_preds.jsonl` (per-question predictions) and `logs/<run>.jsonl` (loss, LR and grad norm per group).
 
-Submitted model: **PLACEHOLDER_BEST_RUN** (to be filled in once runs finish).
+## Submitted model
+
+**Run 5**: A+X, (r_cnn, r_llm) = (4, 8), the best of Runs 3–7 by validation accuracy (76.16%), exported as is:
+
+```bash
+python train.py stage2 --run-id 5 --vision convnext_small.fb_in22k --llm HuggingFaceTB/SmolLM2-360M-Instruct \
+    --stage1 runs/stage1_AX --r-cnn 4 --r-llm 8
+python train.py export --ckpt runs/run_5 --out submission --zip submission.zip
+```
+
+`RUN=5 sbatch slurm/check.sbatch` does the export and then runs every public test (incl. the smoke test) from an
+unzipped copy on 4 CPU cores.
